@@ -263,7 +263,7 @@ def test_settings() -> Settings:
     return Settings(
         environment="development",
         gemini_api_key="test-gemini-key",
-        gemini_model="gemini-2.5-flash",
+        gemini_model="gemini-3.5-flash-lite",
         gridatlas_api_url="http://gridatlas.test",
         adk_api_key="secret-adk-key",
         cors_origins="http://localhost:5173",

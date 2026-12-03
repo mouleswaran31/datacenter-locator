@@ -51,7 +51,7 @@ async def query_osm_overpass(
     cfg = settings or get_settings()
     bounded_radius = max(500, min(int(radius_m), 10000))
     query = (
-        f"[out:json][timeout:10];("
+        f"[out:json][timeout:6];("
         f'node(around:{bounded_radius},{latitude},{longitude})["power"="substation"];'
         f'way(around:{bounded_radius},{latitude},{longitude})["power"="substation"];'
         f'way(around:{bounded_radius},{latitude},{longitude})["boundary"="protected_area"];'

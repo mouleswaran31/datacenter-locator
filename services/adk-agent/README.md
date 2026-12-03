@@ -39,13 +39,13 @@ GridAtlas REST API (GET /api/v1/sites/{id}, /sources, /layers)                  
 |---|---|---|---|
 | `ENVIRONMENT` | Yes | `development` | `development` or `production` (`production` fails closed if `ADK_API_KEY` is unset and disallows `*` CORS). |
 | `GEMINI_API_KEY` | Yes (for AI runs) | `""` | Google AI Studio / Gemini API key used by ADK `LlmAgent`s. Returns `503` if unset. |
-| `GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model ID passed to ADK `Gemini(...)`. |
+| `GEMINI_MODEL` | No | `gemini-3.5-flash-lite` | Gemini model ID passed to ADK `Gemini(...)`. |
 | `GRIDATLAS_API_URL` | Yes | `http://127.0.0.1:4000` | Base URL of the deployed GridAtlas API (e.g. `https://datacenter-locator-svt9.vercel.app`). |
 | `ADK_API_KEY` | Prod: Yes | `dev-adk-local-key` | Shared secret checked in constant time (`hmac.compare_digest`) via `X-API-Key`. |
 | `CORS_ORIGINS` | Yes | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated allowed origins (set to your Vercel production origin in Cloud Run). |
 | `RATE_LIMIT_PER_MINUTE` | No | `20` | `slowapi` sliding per-minute rate limit per client IP (`X-Forwarded-For` aware). |
 | `HTTP_TIMEOUT_SECONDS` | No | `10.0` | Timeout for GridAtlas and Open-Meteo HTTP calls. |
-| `OVERPASS_TIMEOUT_SECONDS` | No | `12.0` | Timeout for OpenStreetMap Overpass queries. |
+| `OVERPASS_TIMEOUT_SECONDS` | No | `8.0` | Timeout for OpenStreetMap Overpass queries. |
 | `INVESTIGATION_TIMEOUT_SECONDS` | No | `60.0` | End-to-end ceiling for ADK `Runner` execution. |
 | `GEE_PROJECT` | No | `""` | Optional Google Cloud project ID for Google Earth Engine (`earthengine-api`). |
 | `GOOGLE_APPLICATION_CREDENTIALS` | No | `""` | Optional path to GEE service-account JSON key file. |
@@ -132,7 +132,7 @@ gcloud run deploy gridatlas-adk-agent \
   --cpu 1 \
   --memory 1Gi \
   --timeout 60s \
-  --set-env-vars "ENVIRONMENT=production,GEMINI_MODEL=gemini-2.5-flash,GRIDATLAS_API_URL=https://datacenter-locator-svt9.vercel.app,CORS_ORIGINS=https://datacenter-locator-svt9.vercel.app,RATE_LIMIT_PER_MINUTE=20,TRUST_PROXY_HEADERS=true" \
+  --set-env-vars "ENVIRONMENT=production,GEMINI_MODEL=gemini-3.5-flash-lite,GRIDATLAS_API_URL=https://datacenter-locator-svt9.vercel.app,CORS_ORIGINS=https://datacenter-locator-svt9.vercel.app,RATE_LIMIT_PER_MINUTE=20,TRUST_PROXY_HEADERS=true" \
   --set-secrets "GEMINI_API_KEY=gemini-api-key:latest,ADK_API_KEY=gridatlas-adk-key:latest"
 ```
 
@@ -143,7 +143,7 @@ gcloud run deploy gridatlas-adk-agent \
 
 ## 5. Cost Considerations
 
-- **Default Model (`gemini-2.5-flash`)**: Substantially lower per-token cost and latency for 6 agent turns per investigation vs Pro models.
+- **Default Model (`gemini-3.5-flash-lite`)**: Low per-token cost and fast latency for 6 agent turns per investigation vs larger Pro models.
 - **Scale-to-Zero (`--min-instances 0`, `--max-instances 5`)**: Zero idle compute cost when no user clicks **Run Multi-Agent AI Investigation**; bounded burst capacity prevents runaway bills.
 - **Rate Limiting (`RATE_LIMIT_PER_MINUTE=20`)**: Caps abuse per client IP before invoking Gemini tokens.
 - **Per-Investigation Overpass Cache**: `build_site_tool_suite` deduplicates concurrent Overpass calls between Environmental and Community agents per site coordinates/radius.

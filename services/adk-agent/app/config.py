@@ -16,7 +16,7 @@ class Settings(BaseSettings):
 
     environment: Literal["development", "production"] = "development"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     gridatlas_api_url: str = "http://127.0.0.1:4000"
     adk_api_key: str = ""
@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 20
 
     http_timeout_seconds: float = 10.0
-    overpass_timeout_seconds: float = 12.0
+    overpass_timeout_seconds: float = 8.0
     investigation_timeout_seconds: float = 60.0
 
     gee_project: str = ""
