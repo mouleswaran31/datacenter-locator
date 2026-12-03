@@ -7,6 +7,9 @@
   "functions": {
     "api/index.ts": {
       "maxDuration": 30
+    },
+    "api/adk/investigate.ts": {
+      "maxDuration": 60
     }
   },
   "headers": [
@@ -20,6 +23,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/adk/(.*)",
+      "destination": "/api/adk/$1"
+    },
     {
       "source": "/api/(.*)",
       "destination": "/api/index"

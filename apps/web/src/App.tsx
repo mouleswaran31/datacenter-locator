@@ -101,7 +101,11 @@ export function App() {
           </div>
 
           <div className="lg:col-span-4 lg:min-h-0">
-            <SiteDetailDrawer evaluatedSite={selectedSite} />
+            <SiteDetailDrawer
+              evaluatedSite={selectedSite}
+              constraints={activeConstraints}
+              weights={filters.weights}
+            />
           </div>
         </div>
       </main>

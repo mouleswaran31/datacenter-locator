@@ -1,5 +1,10 @@
 import { useId, useState } from 'react';
-import type { EvaluatedSite, PillarName } from '@datacenter/shared';
+import type {
+  EvaluatedSite,
+  EvaluationConstraints,
+  PillarName,
+  WeightProfile,
+} from '@datacenter/shared';
 import {
   AlertTriangle,
   Building2,
@@ -10,12 +15,15 @@ import {
   ShieldAlert,
   Users,
 } from 'lucide-react';
+import { AiInvestigationPanel } from './AiInvestigationPanel.js';
 
 interface SiteDetailDrawerProps {
   evaluatedSite: EvaluatedSite | null;
+  constraints?: Partial<EvaluationConstraints>;
+  weights?: WeightProfile;
 }
 
-type DetailTab = PillarName | 'sources';
+type DetailTab = PillarName | 'sources' | 'ai-agent';
 
 const TAB_ITEMS: Array<{ id: DetailTab; label: string }> = [
   { id: 'environmental', label: 'Environmental' },
@@ -23,9 +31,14 @@ const TAB_ITEMS: Array<{ id: DetailTab; label: string }> = [
   { id: 'geographical', label: 'Geographical' },
   { id: 'community', label: 'Community' },
   { id: 'sources', label: 'Citations' },
+  { id: 'ai-agent', label: 'AI Agent' },
 ];
 
-export function SiteDetailDrawer({ evaluatedSite }: SiteDetailDrawerProps) {
+export function SiteDetailDrawer({
+  evaluatedSite,
+  constraints,
+  weights,
+}: SiteDetailDrawerProps) {
   const [activeTab, setActiveTab] = useState<DetailTab>('environmental');
   const baseId = useId();
 
@@ -145,7 +158,7 @@ export function SiteDetailDrawer({ evaluatedSite }: SiteDetailDrawerProps) {
       <div
         role="tablist"
         aria-label="Site assessment pillars"
-        className="flex border-b border-slate-800 bg-slate-950/60 px-2"
+        className="flex overflow-x-auto border-b border-slate-800 bg-slate-950/60 px-2"
       >
         {TAB_ITEMS.map((tab) => {
           const selected = activeTab === tab.id;
@@ -176,7 +189,16 @@ export function SiteDetailDrawer({ evaluatedSite }: SiteDetailDrawerProps) {
         aria-labelledby={`${baseId}-tab-${activeTab}`}
         className="flex-1 overflow-y-auto p-4 text-xs"
       >
-        {activeTab !== 'sources' ? (
+        {activeTab === 'ai-agent' ? (
+          <AiInvestigationPanel
+            key={site.id}
+            siteId={site.id}
+            siteName={site.name}
+            evaluatedSite={evaluatedSite}
+            constraints={constraints}
+            weights={weights}
+          />
+        ) : activeTab !== 'sources' ? (
           <div className="space-y-3">
             <div className="flex items-center gap-2 font-semibold text-slate-100 capitalize">
               {activeTab === 'environmental' && <Leaf className="h-4 w-4 text-emerald-400" aria-hidden="true" />}

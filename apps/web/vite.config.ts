@@ -7,6 +7,14 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
+      '/api/adk': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/adk/, '/api/v1'),
+        ...(process.env.ADK_API_KEY
+          ? { headers: { 'X-API-Key': process.env.ADK_API_KEY } }
+          : {}),
+      },
       '/api': {
         target: 'http://localhost:4000',
         changeOrigin: true,

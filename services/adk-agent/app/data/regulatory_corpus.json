@@ -1,0 +1,44 @@
+{
+  "Sweden": {
+    "jurisdiction": "Sweden / European Union",
+    "water_regulations": "EU Water Framework Directive (2000/60/EC); County Administrative Board environmental permit required for groundwater/surface abstraction above threshold.",
+    "environmental_eia": "Swedish Environmental Code (Miljobalken) Chapter 6 screening & Natura 2000 proximity rules; strict peatland/wetland protection.",
+    "zoning_energy": "Municipal detailed development plan (Detaljplan) controls heavy industrial/data center siting; EU Energy Efficiency Directive (EU) 2023/1791 waste-heat reporting applies above 1 MW.",
+    "data_sovereignty": "EU GDPR and NIS2 resilience directives apply cleanly (aligned tier)."
+  },
+  "India": {
+    "jurisdiction": "India (Central & State IT/ITES Data Centre Frameworks)",
+    "water_regulations": "Central Ground Water Authority (CGWA) NOC required for groundwater extraction; zero-liquid-discharge (ZLD) / treated municipal greywater preferred in water-stressed basins.",
+    "environmental_eia": "EIA Notification 2006 & Coastal Regulation Zone (CRZ-I/CRZ-II) clearance restrictions; strict bar inside Ramsar wetlands and ecologically sensitive zones.",
+    "zoning_energy": "State Data Centre Policies (e.g., Maharashtra MIDC IT/ITES, Telangana, Tamil Nadu) provide single-window industrial clearances; Open Access renewable banking rules apply.",
+    "data_sovereignty": "Digital Personal Data Protection Act (DPDPA) 2023 & RBI data-localization mandates favor domestic facilities."
+  },
+  "United States": {
+    "jurisdiction": "United States (Federal & State/Municipal)",
+    "water_regulations": "State water-rights & Active Management Area (AMA) caps (e.g., Arizona ADWR assured water supply); Clean Water Act Section 404 wetland dredge/fill permits.",
+    "environmental_eia": "FEMA National Flood Insurance Program (NFIP) Zone AE/VE 100-year floodplain restrictions; NEPA/Endangered Species Act review if federal nexus exists.",
+    "zoning_energy": "County/municipal special-use permits and noise ordinances (e.g., Loudoun County setback/acoustic rules); FERC/ISO utility interconnection queue.",
+    "data_sovereignty": "Sectoral regimes (FedRAMP, HIPAA, SOC 2) require physical security and jurisdictional alignment."
+  },
+  "Singapore": {
+    "jurisdiction": "Singapore (IMDA / BCA / PUB)",
+    "water_regulations": "PUB water efficiency and NEWater/industrial water recycling standards; strict WUE caps under Green Mark for Data Centres.",
+    "environmental_eia": "BCA-IMDA Green Mark Data Centre 2024 PUE <= 1.3 tropical benchmark; URA environmental impact checks.",
+    "zoning_energy": "URA industrial land allocation and IMDA DC-CFA2 power capacity awards strictly ration MW allocations.",
+    "data_sovereignty": "PDPA cross-border transfer protections."
+  },
+  "Ireland": {
+    "jurisdiction": "Ireland / European Union",
+    "water_regulations": "Irish Water commercial connection approval and EPA industrial licensing.",
+    "environmental_eia": "EPA Industrial Emissions / Environmental Impact Assessment; EU EED waste-heat reuse reporting.",
+    "zoning_energy": "EirGrid CRU data center grid-connection moratorium/dispatchable generation criteria in Greater Dublin.",
+    "data_sovereignty": "EU GDPR aligned jurisdiction."
+  },
+  "global_default": {
+    "jurisdiction": "General International Data Centre Due Diligence Baseline",
+    "water_regulations": "Requires verified municipal/basin abstraction permit and cooling-system WUE ceiling under local hydrological law.",
+    "environmental_eia": "Verify 100-year floodplain exclusion, protected biodiversity buffer, and statutory EIA thresholds before land acquisition.",
+    "zoning_energy": "Confirm industrial zoning compatibility, substation interconnect reservation, and generator emissions permitting.",
+    "data_sovereignty": "Validate regional data-residency statutes and customer contractual sovereignty requirements."
+  }
+}
